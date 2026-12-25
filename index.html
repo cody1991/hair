@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>形象与头发改善行动指南</title>
+  <title>深圳 → 荷兰 · 60天头发与形象改善行动看板</title>
   <style>
     :root {
-      --bg: #f6f7f5;
+      --bg: #f5f6f3;
       --surface: #ffffff;
-      --surface-soft: #f0f2ee;
-      --text: #1c201e;
-      --text-muted: #5c6560;
-      --border: #e2e6e0;
-      --accent: #245746;
-      --accent-light: #e6f0ec;
-      --accent-hover: #1b4336;
-      --warn: #b45309;
-      --warn-bg: #fef3c7;
+      --surface-soft: #eef1ec;
+      --text: #1a1f1c;
+      --text-muted: #5a635e;
+      --border: #dfe4dd;
+      --accent: #1f5140;
+      --accent-light: #e4efe9;
+      --accent-mid: #2d6a55;
+      --nl-orange: #c2591a;
+      --nl-orange-bg: #fdf1e8;
+      --warn: #a1540a;
+      --warn-bg: #fef4dd;
       --radius: 16px;
       --radius-sm: 10px;
-      --shadow: 0 4px 20px rgba(24, 34, 29, 0.05);
+      --shadow: 0 4px 20px rgba(20, 32, 26, 0.05);
     }
 
     * {
@@ -37,78 +39,112 @@
     }
 
     .container {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 36px 20px 80px;
+      padding: 32px 20px 84px;
     }
 
-    /* Header */
+    /* Hero */
     .hero {
-      background: linear-gradient(135deg, #1d3b31 0%, #2b5748 100%);
+      background: linear-gradient(135deg, #163329 0%, #245242 62%, #2c614e 100%);
       color: #fff;
       border-radius: 22px;
-      padding: 36px 36px 32px;
+      padding: 34px 34px 30px;
       margin-bottom: 28px;
-      box-shadow: 0 12px 32px rgba(29, 59, 49, 0.16);
-      position: relative;
-      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(22, 51, 41, 0.18);
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr;
+      gap: 24px;
+      align-items: center;
     }
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -60px;
-      top: -60px;
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.06);
-      pointer-events: none;
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 26px 22px;
+      }
     }
 
     .hero-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.15);
+      letter-spacing: 0.05em;
+      background: rgba(255, 255, 255, 0.14);
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 10px;
+      line-height: 1.3;
     }
 
     .hero p {
-      color: rgba(255, 255, 255, 0.85);
-      font-size: 15px;
-      max-width: 680px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 14.5px;
     }
 
     .hero-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
+      gap: 8px;
+      margin-top: 16px;
     }
 
     .hero-tag {
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #f3f7f5;
-      font-size: 13px;
-      padding: 6px 12px;
+      font-size: 12.5px;
+      padding: 5px 11px;
       border-radius: 999px;
     }
 
-    /* Section */
+    .countdown-box {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .countdown-label {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 4px;
+    }
+
+    .countdown-num {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #ffd399;
+    }
+
+    .countdown-unit {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      margin-left: 4px;
+    }
+
+    .countdown-date {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* Sections */
     section {
-      margin-bottom: 32px;
+      margin-bottom: 34px;
     }
 
     .section-head {
@@ -131,288 +167,29 @@
       color: var(--text-muted);
     }
 
-    /* Cards Grid */
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width: 860px) {
-      .options-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 520px) {
-      .options-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .option-card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .option-card:hover {
-      border-color: #b5c7be;
-      transform: translateY(-2px);
-    }
-
-    .option-card.active {
-      border-color: var(--accent);
-      background: #fbfdfb;
-      box-shadow: 0 8px 24px rgba(36, 87, 70, 0.12);
-    }
-
-    .option-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .option-title {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .pill {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--accent-light);
-      color: var(--accent);
-      white-space: nowrap;
-    }
-
-    .option-meta {
-      font-size: 13px;
-      color: var(--text-muted);
-      display: grid;
-      gap: 4px;
-    }
-
-    .option-meta strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    /* Detail panel */
-    .detail-panel {
-      margin-top: 16px;
+    /* Progress & Phases */
+    .timeline-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 24px;
     }
 
-    @media (max-width: 720px) {
-      .detail-panel {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .detail-panel h3 {
-      font-size: 18px;
-      margin-bottom: 8px;
-      color: var(--accent);
-    }
-
-    .detail-desc {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .pros-cons {
-      display: grid;
-      gap: 10px;
-    }
-
-    .pc-box {
-      background: var(--surface-soft);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-size: 13.5px;
-    }
-
-    .pc-box strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 13px;
-    }
-
-    .pc-box ul {
-      padding-left: 18px;
-      color: var(--text-muted);
-    }
-
-    .pc-box li {
-      margin-bottom: 3px;
-    }
-
-    /* Configurator */
-    .config-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow);
-    }
-
-    .config-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    @media (max-width: 780px) {
-      .config-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .config-group {
-      margin-bottom: 18px;
-    }
-
-    .config-group:last-child {
-      margin-bottom: 0;
-    }
-
-    .config-label {
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .config-label small {
-      font-weight: 400;
-      color: var(--text-muted);
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip:hover {
-      border-color: var(--accent);
-    }
-
-    .chip.selected {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 500;
-    }
-
-    .summary-box {
-      background: var(--surface-soft);
-      border-radius: var(--radius);
-      padding: 20px;
-      border: 1px solid var(--border);
-    }
-
-    .summary-box h3 {
-      font-size: 15px;
-      margin-bottom: 12px;
+    .progress-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-    }
-
-    .summary-price {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .summary-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .summary-list {
-      list-style: none;
-      font-size: 13.5px;
-      display: grid;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .summary-list li {
-      display: flex;
       justify-content: space-between;
       gap: 12px;
-      border-bottom: 1px dashed var(--border);
-      padding-bottom: 6px;
-    }
-
-    .summary-list span:first-child {
-      color: var(--text-muted);
-    }
-
-    .summary-list span:last-child {
-      font-weight: 600;
-      text-align: right;
-    }
-
-    .tip-banner {
-      background: var(--warn-bg);
-      color: var(--warn);
-      font-size: 13px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      line-height: 1.5;
-    }
-
-    /* Checklist */
-    .checklist-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .progress-wrap {
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
 
     .progress-bar {
@@ -426,29 +203,82 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: var(--accent);
+      background: linear-gradient(90deg, var(--accent) 0%, #348a6b 100%);
       border-radius: 999px;
       transition: width 0.25s ease;
     }
 
     .progress-text {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--accent);
-      min-width: 72px;
+      min-width: 82px;
       text-align: right;
+    }
+
+    .phase-block {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      background: #fcfdfc;
+    }
+
+    .phase-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .phase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .phase-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .phase-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .phase-tag.orange {
+      background: var(--nl-orange-bg);
+      color: var(--nl-orange);
+    }
+
+    .phase-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .phase-window {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
     .check-list {
       display: grid;
-      gap: 10px;
+      gap: 9px;
     }
 
     .check-item {
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       cursor: pointer;
@@ -457,7 +287,7 @@
     }
 
     .check-item:hover {
-      background: #fafbfa;
+      border-color: #b7c8bf;
     }
 
     .check-item.done {
@@ -481,7 +311,7 @@
     .check-title {
       font-size: 14.5px;
       font-weight: 600;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .check-item.done .check-title {
@@ -509,20 +339,165 @@
       color: var(--text);
     }
 
-    /* Combo */
-    .combo-grid {
+    /* Configurator */
+    .config-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .config-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .config-group {
+      margin-bottom: 18px;
+    }
+
+    .config-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .config-label {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .config-label small {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+    }
+
+    .chip.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .summary-box {
+      background: var(--surface-soft);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .summary-box h3 {
+      font-size: 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .summary-price {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .summary-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .summary-list {
+      list-style: none;
+      font-size: 13.5px;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 6px;
+    }
+
+    .summary-list span:first-child {
+      color: var(--text-muted);
+    }
+
+    .summary-list span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .tip-banner {
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-size: 13px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      line-height: 1.55;
+    }
+
+    /* NL Survival Guide Cards */
+    .guide-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
 
-    @media (max-width: 680px) {
-      .combo-grid {
+    @media (max-width: 720px) {
+      .guide-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .combo-card {
+    .guide-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -530,16 +505,58 @@
       box-shadow: var(--shadow);
     }
 
-    .combo-card h3 {
+    .guide-card h3 {
       font-size: 16px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       gap: 8px;
+      color: var(--accent);
     }
 
-    .combo-card p {
-      font-size: 14px;
+    .guide-card ul, .guide-card ol {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      display: grid;
+      gap: 6px;
+    }
+
+    .guide-card strong {
+      color: var(--text);
+    }
+
+    /* Backup Options */
+    .backup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .backup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .backup-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .backup-card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .backup-card p {
+      font-size: 13.5px;
       color: var(--text-muted);
     }
 
@@ -555,35 +572,59 @@
   <div class="container">
     <!-- Hero -->
     <header class="hero">
-      <div class="hero-badge">Personal Action Guide</div>
-      <h1>头发与形象改善行动指南</h1>
-      <p>
-        基于当前状态（前额至头顶中度稀疏、两侧与后枕部基础良好、卫生间顶光放大头皮反光）整理的实用决策看板。不焦虑、不交智商税，一步步推进。
-      </p>
-      <div class="hero-tags">
-        <span class="hero-tag">两侧底子良好：适合局部补发</span>
-        <span class="hero-tag">无需闷热全头套</span>
-        <span class="hero-tag">可同步皮肤科评估</span>
+      <div>
+        <div class="hero-badge">深圳 → 荷兰 · 定制实战版</div>
+        <h1>60 天头发与形象改善行动看板</h1>
+        <p>
+          主线为<strong>男士头顶补发片（海外全自理方案）</strong>，同步利用在深圳的窗口期完成<strong>三甲皮肤科评估</strong>。核心目标：在 2 月 26 日飞回荷兰前，完成试戴、定型、练会自己换胶洗护，并备齐耗材。
+        </p>
+        <div class="hero-tags">
+          <span class="hero-tag">📍 当前：深圳（高性价比窗口）</span>
+          <span class="hero-tag">✈️ 返程：2月26日回荷兰</span>
+          <span class="hero-tag">🛠️ 目标：海外 100% 自理维护</span>
+        </div>
+      </div>
+
+      <div class="countdown-box">
+        <div class="countdown-label">距离 2 月 26 日返荷还剩</div>
+        <div>
+          <span class="countdown-num" id="daysLeft">--</span>
+          <span class="countdown-unit">天</span>
+        </div>
+        <div class="countdown-date" id="targetDateText">黄金窗口期：抓紧在深圳完成实戴磨合</div>
       </div>
     </header>
 
-    <!-- Section 1: 4 Options -->
+    <!-- Section 1: 60-Day Timeline -->
     <section>
       <div class="section-head">
-        <h2>一、4 种主流方案对比</h2>
-        <span>点击卡片查看优缺点与适用建议</span>
+        <h2>一、现在 → 2 月 26 日 倒计时执行表</h2>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span>勾选自动保存在本地浏览器</span>
+          <button class="reset-btn" id="resetChecklist">重置进度</button>
+        </div>
       </div>
 
-      <div class="options-grid" id="optionsGrid"></div>
+      <div class="timeline-card">
+        <div class="progress-header">
+          <strong style="font-size:14.5px;">整体推进进度</strong>
+          <span class="progress-text" id="progressText">0 / 12 完成</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
 
-      <div class="detail-panel" id="detailPanel"></div>
+        <div id="phasesContainer"></div>
+      </div>
     </section>
 
     <!-- Section 2: Configurator -->
     <section>
       <div class="section-head">
-        <h2>二、男士头顶补发片配置参考</h2>
-        <span>去线下店试戴或网购前，先对好参数防被坑</span>
+        <h2>二、海外自理型 · 补发片配置与预算参考</h2>
+        <span>去深圳线下店试戴前先对好参数，拒绝高价年卡绑定</span>
       </div>
 
       <div class="config-card">
@@ -591,7 +632,18 @@
           <div>
             <div class="config-group">
               <div class="config-label">
-                <span>1. 覆盖尺寸</span>
+                <span>1. 购买数量</span>
+                <small>在荷兰难补货，建议双顶轮换</small>
+              </div>
+              <div class="chip-row" data-key="qty">
+                <button class="chip" data-val="1">先买 1 顶（试水）</button>
+                <button class="chip selected" data-val="2">直接配 2 顶轮换（强烈推荐海外党）</button>
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-label">
+                <span>2. 覆盖尺寸</span>
                 <small>覆盖前额发际线到头顶发旋</small>
               </div>
               <div class="chip-row" data-key="size">
@@ -603,47 +655,46 @@
 
             <div class="config-group">
               <div class="config-label">
-                <span>2. 网底工艺</span>
-                <small>决定透气性与逼真度</small>
+                <span>3. 网底工艺</span>
+                <small>自理换胶要兼顾“好清理”和“逼真”</small>
               </div>
               <div class="chip-row" data-key="base">
-                <button class="chip selected" data-val="pu">超薄生物头皮 (发旋极逼真)</button>
-                <button class="chip" data-val="lace">前蕾丝+后递针 (透气/发际线自然)</button>
-                <button class="chip" data-val="mono">瑞士网/全蕾丝 (夏天更凉快)</button>
+                <button class="chip selected" data-val="pu">超薄生物头皮 / PU 边（最好清理残胶）</button>
+                <button class="chip" data-val="lace">前蕾丝 + 周边 PU（发际线自然 + 好贴胶）</button>
+                <button class="chip" data-val="mono">全蕾丝/瑞士网（透气但清胶费时）</button>
               </div>
             </div>
 
             <div class="config-group">
               <div class="config-label">
-                <span>3. 固定方式</span>
-                <small>顶部头发偏少优先不伤真发</small>
+                <span>4. 固定方式</span>
+                <small>胶片在荷兰大风天也稳如泰山</small>
               </div>
               <div class="chip-row" data-key="fix">
-                <button class="chip selected" data-val="tape">医用双面胶片 (牢固/不扯真发)</button>
-                <button class="chip" data-val="hybrid">前额胶片 + 两侧卡子 (免剃头顶)</button>
-                <button class="chip" data-val="clip">纯 BB 夹卡子 (每日摘戴方便)</button>
+                <button class="chip selected" data-val="tape">医用双面胶片（荷兰大风天首选）</button>
+                <button class="chip" data-val="hybrid">前额胶片 + 两侧卡子（免剃头顶）</button>
               </div>
             </div>
 
             <div class="config-group">
               <div class="config-label">
-                <span>4. 购买与修剪渠道</span>
-                <small>修剪衔接决定 50% 自然度</small>
+                <span>5. 采购渠道</span>
+                <small>不要买绑定“深圳门店包年护理”的套餐</small>
               </div>
               <div class="chip-row" data-key="channel">
-                <button class="chip" data-val="online">靠谱网店 + 本地找理发师修剪</button>
-                <button class="chip selected" data-val="studio">线下男士补发工作室 (含测量修剪)</button>
+                <button class="chip selected" data-val="studio">深圳男士补发工作室（买断+首次修剪）</button>
+                <button class="chip" data-val="online">靠谱网店买断 + 深圳找理发师修剪</button>
               </div>
             </div>
           </div>
 
           <div class="summary-box">
             <h3>
-              <span>你的推荐配置单</span>
-              <span class="pill">真人发必选</span>
+              <span>海外自理配置单</span>
+              <span class="pill">100% 真人发</span>
             </h3>
-            <div class="summary-price" id="priceRange">¥1,500 – ¥3,500</div>
-            <div class="summary-sub" id="lifespanNote">正常使用寿命约 6～18 个月（属消耗品，别买天价）</div>
+            <div class="summary-price" id="priceRange">¥3,000 – ¥6,500</div>
+            <div class="summary-sub" id="lifespanNote">2 顶轮换可用 1～2 年，清洗晾干不中断佩戴</div>
             <ul class="summary-list" id="summaryList"></ul>
             <div class="tip-banner" id="configTip"></div>
           </div>
@@ -651,181 +702,270 @@
       </div>
     </section>
 
-    <!-- Section 3: Action Checklist -->
+    <!-- Section 3: Netherlands Practical Guide -->
     <section>
       <div class="section-head">
-        <h2>三、可执行行动清单</h2>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span>进度自动保存在本地浏览器</span>
-          <button class="reset-btn" id="resetChecklist">重置进度</button>
-        </div>
+        <h2>三、荷兰生活实战锦囊</h2>
+        <span>解决回荷兰后的换胶、托运、理发与用药问题</span>
       </div>
 
-      <div class="checklist-card">
-        <div class="progress-wrap">
-          <div class="progress-bar">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-          <div class="progress-text" id="progressText">0 / 6 完成</div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>🧼 自理维护 SOP（每 5～7 天一次）</h3>
+          <ol>
+            <li><strong>卸下</strong>：在胶片边缘喷少量解胶剂，等 1 分钟轻轻揭下，切忌硬扯。</li>
+            <li><strong>去残胶</strong>：PU/生物头皮边用棉片沾解胶剂一擦即净；用温和洗发水洗净自己头皮。</li>
+            <li><strong>轻洗假发</strong>：温水顺着发流轻漂，用护发素避开网底涂发梢，切勿揉搓。</li>
+            <li><strong>晾干</strong>：毛巾按压吸水后放假发支架自然风干（2顶轮换时直接换另一顶戴）。</li>
+            <li><strong>贴新胶上头</strong>：头皮完全干燥后贴新双面胶片，从前额发际线对准位置往后抚平压实。</li>
+          </ol>
         </div>
-        <div class="check-list" id="checkList"></div>
+
+        <div class="guide-card">
+          <h3>🧳 深圳囤货 vs 荷兰本地买</h3>
+          <ul>
+            <li><strong>深圳带走（性价比最高）</strong>：补发片本体（建议 2 顶）、Walker Tape 蓝胶/白胶片（囤 6～12 个月量，轻且不占地方）、宽齿梳、可折叠支架、一套家用理发推子。</li>
+            <li><strong>注意航空限制</strong>：解胶剂（如 C-22）和定型喷雾多属易燃液体/气雾剂，<strong>不要带大瓶上飞机</strong>，以免托运被扣。</li>
+            <li><strong>回荷兰再买</strong>：Amazon.nl 直接搜 <code>Walker Tape C-22</code>（柑橘味解胶剂）和 <code>Walker Tape Ultra Hold</code>，补货很方便。</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <h3>✂️ 在荷兰怎么理发衔接？</h3>
+          <ul>
+            <li><strong>最省事：自己推两侧</strong>：在深圳买个带限位梳的推子，每 2～3 周把两侧和后颈自己推清爽，顶部完全不动。</li>
+            <li><strong>去荷兰 Barber</strong>：可以提前把补发片摘下（或戴着说明），只让理发师修剪两侧渐变，沟通话术：<br/><code>"Just a clean taper/fade on the sides and back please, don't touch the top."</code></li>
+            <li><strong>找当地华人理发师</strong>：荷兰阿姆、鹿特丹、海牙、埃因霍温等城市都有华人理发师，沟通衔接更顺畅。</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <h3>💊 皮肤科用药与戴假发怎么配合？</h3>
+          <ul>
+            <li><strong>趁在深圳先看诊</strong>：挂三甲皮肤科（北大深圳、港大深圳、市人民医院等），查毛囊后拿明确医嘱。</li>
+            <li><strong>带药过荷兰海关</strong>：处方药（如非那雄胺）放随身行李，<strong>务必带上医院病历和处方单</strong>，按合理自用量携带。</li>
+            <li><strong>外用药防脱胶</strong>：若用米诺地尔，建议放在每 5～7 天卸胶清洗的间隙或晚上摘下时涂抹，<strong>涂完彻底干透后再贴胶片</strong>，否则油脂和溶剂会让胶片失粘。</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- Section 4: Recommended Combo -->
+    <!-- Section 4: Backup Plans -->
     <section>
       <div class="section-head">
-        <h2>四、最稳妥的组合打法</h2>
-        <span>长短结合，成本可控</span>
+        <h2>四、备用底牌（万一试戴后觉得不适应）</h2>
+        <span>心理留好退路，试错成本其实很低</span>
       </div>
-      <div class="combo-grid">
-        <div class="combo-card">
-          <h3>🏥 底层保底：先看一次皮肤科</h3>
-          <p>
-            花几十块挂三甲医院皮肤科，确认毛囊状态。若医生评估适合外用米诺地尔或口服非那雄胺，可以同步保住并改善原生发。<strong>用药与戴假发片不冲突</strong>，晚上摘下后正常涂药即可。
-          </p>
+      <div class="backup-grid">
+        <div class="backup-card">
+          <h3>渐变极短寸头 <span class="pill">荷兰极友好</span></h3>
+          <p>荷兰街头和职场对 Buzz cut / Skin fade 接受度极高。你头型圆润配黑框眼镜很适合 3–6mm 超短寸头，彻底零负担。</p>
         </div>
-        <div class="combo-card">
-          <h3>✨ 形象提速：先试戴再决定</h3>
-          <p>
-            想立刻恢复浓密感，优先去本地口碑补发店<strong>免费试戴</strong>一次，亲眼看效果和体感；若想先低成本过渡，可先买一瓶几十块的<strong>密发纤维粉</strong>，或理一个<strong>两侧渐变极短寸头</strong>试试清爽风格。
-          </p>
+        <div class="backup-card">
+          <h3>密发纤维粉 <span class="pill">¥30–100</span></h3>
+          <p>如果某些重要场合临时想遮顶光反光，洗头吹干后撒一层纤维粉+定型喷雾，1分钟搞定，荷兰也不怕买不到（Toppik）。</p>
+        </div>
+        <div class="backup-card">
+          <h3>纯医学长线维持 <span class="pill">半年起效</span></h3>
+          <p>即使最终不戴假发，在深圳拿到的皮肤科方案也能帮你稳住现有毛囊，给未来保留植发或自然加密的空间。</p>
         </div>
       </div>
     </section>
 
     <footer>
-      个人形象规划备忘 · 理性消费，先体验再下单
+      深圳 → 荷兰 60 天个人形象规划看板 · 本地自动保存进度
     </footer>
   </div>
 
   <script>
-    // 1. 4 Options Data
-    const OPTIONS = [
+    // 1. Dynamic Countdown to next Feb 26
+    function updateCountdown() {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let targetYear = today.getFullYear();
+      let target = new Date(targetYear, 1, 26); // Month is 0-indexed: 1 = Feb
+      if (target < today) {
+        targetYear += 1;
+        target = new Date(targetYear, 1, 26);
+      }
+      const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+      document.getElementById("daysLeft").textContent = diffDays;
+      document.getElementById("targetDateText").textContent = `目标日期：${targetYear} 年 2 月 26 日（深圳 → 荷兰）`;
+    }
+
+    // 2. 4-Phase Checklist Data
+    const PHASES = [
       {
-        id: "topper",
-        title: "头顶补发片",
-        badge: "立刻变年轻",
-        speed: "当场见效",
-        budget: "1000～3000 元/顶",
-        effort: "中（3～7天换胶清洗）",
-        summary: "专门覆盖前额发际线到头顶发旋的局部真人发补发块，与两侧和后脑勺原生发自然衔接，比全头套透气逼真得多。",
-        pros: [
-          "颜值和发量提升最明显，视觉立刻年轻几岁",
-          "不用吃药不动手术，随时可以换微碎刘海、蓬松短发等造型",
-          "你两侧头发底子不错，衔接效果会非常自然"
-        ],
-        cons: [
-          "属于消耗品，寿命约 6～18 个月需要更换",
-          "需要每隔几天清理胶片或清洗，夏天大汗时略有闷感",
-          "线下店水较深，要防范 5000～10000+ 的高额套餐推销"
-        ],
-        advice: "最推荐先去本地男士补发店预约免费试戴，不要当场办卡，回家冷静一天再决定。"
+        id: "p1",
+        tag: "第 1–2 周",
+        title: "深圳皮肤科评估 + 补发店初探试戴",
+        window: "立刻启动",
+        orange: false,
+        items: [
+          {
+            id: "t1",
+            title: "挂深圳三甲医院皮肤科，查毛囊并拿评估方案",
+            note: "可选北大深圳医院、港大深圳医院、深圳市人民医院等。记得保留纸质病历/处方单，方便后续带药去荷兰。"
+          },
+          {
+            id: "t2",
+            title: "筛选 2–3 家深圳口碑男士补发工作室，预约免费试戴",
+            note: "重点看真实买家秀与差评。提前说明“我2月底回荷兰生活，需要买断并学会全自理”，筛掉强推高价年卡的店。"
+          },
+          {
+            id: "t3",
+            title: "完成线下免费试戴，记录尺寸/网底/报价，冷静 24 小时",
+            note: "重点看顶光下的发旋自然度、前额衔接和佩戴透气感；不要在销售施压下当场办卡。"
+          }
+        ]
       },
       {
-        id: "buzz",
-        title: "极短寸头（渐变）",
-        badge: "最省事清爽",
-        speed: "当场见效",
-        budget: "30～80 元/次",
-        effort: "极低（2～3周推一次）",
-        summary: "将顶部剪成 3～6mm 极短寸头，两侧和后脑勺做渐变推浅（Fade），消除“两侧浓密 vs 头顶稀疏”的视觉反差。",
-        pros: [
-          "几乎零维护成本，洗头吹头 1 分钟搞定",
-          "彻底告别大风、顶光、流汗带来的心理负担",
-          "你的头型圆润且戴黑框眼镜，极短寸头会很干练精神"
-        ],
-        cons: [
-          "无法增加实际发量，需要适应短发硬朗风格",
-          "长得快，想保持利落需要每 2～3 周修一次两侧"
-        ],
-        advice: "理发时明确跟理发师说：顶部推短到 3～6mm，两侧做渐变推浅，不要把两侧留厚。"
+        id: "p2",
+        tag: "第 3–4 周",
+        title: "敲定配置下单 + 首次修剪上头",
+        window: "最晚 1 月下旬前完成",
+        orange: false,
+        items: [
+          {
+            id: "t4",
+            title: "下单买断真人发补发片（建议直接配 2 顶轮换）",
+            note: "优选“周边 PU / 超薄生物头皮”网底（最好自己清理残胶），选单顶买断价，别买绑定深圳门店售后的套餐。"
+          },
+          {
+            id: "t5",
+            title: "若医生建议用药，启动外用/口服方案并观察耐受",
+            note: "趁还在深圳先试用 3–4 周，观察头皮是否敏感或有无不适，有问题回荷兰前还能随时复诊。"
+          },
+          {
+            id: "t6",
+            title: "到店完成首次贴合 + 边缘真假发打薄衔接",
+            note: "推荐留微碎刘海/蓬松短发遮住发际线交界；顺便拍下修剪好的角度，并向理发师请教自己修两侧的技巧。"
+          }
+        ]
       },
       {
-        id: "fiber",
-        title: "密发纤维粉",
-        badge: "低成本试水",
-        speed: "出门前 1 分钟",
-        budget: "30～100 元/瓶",
-        effort: "低（洗头即掉）",
-        summary: "利用静电将细微植物纤维吸附在现有细软头发上，视觉上瞬间增粗发丝、遮挡头皮反光，适合拍照或重要场合救急。",
-        pros: [
-          "几十块钱就能买到，试错成本极低",
-          "卫生间顶光下不再反光，社交距离看不出来"
-        ],
-        cons: [
-          "只对还有细软绒毛的区域有效，完全光秃处挂不住粉",
-          "怕淋雨、大汗或用手反复搓头，需要配合定型喷雾"
-        ],
-        advice: "洗完头彻底吹干后再撒粉，最后轻喷一层定型喷雾固定，效果最好。"
+        id: "p3",
+        tag: "第 5–7 周 · 关键期",
+        title: "深圳实戴磨合 + 练会 100% 自理维护",
+        window: "出发前至少留足 2–3 周",
+        orange: true,
+        items: [
+          {
+            id: "t7",
+            title: "在深圳连续实戴 2 周以上，测试通勤、出汗、大风场景",
+            note: "千万别临飞前两天才戴！实戴中发现弧度不贴合、发量太厚等问题，趁在深圳立刻回店微调。"
+          },
+          {
+            id: "t8",
+            title: "独立完成至少 2 次完整自理流程（卸胶→洗护→重贴）",
+            note: "确保自己不用别人帮忙也能 20 分钟内把残胶清干净、精准对准前额发际线贴好。"
+          },
+          {
+            id: "t9",
+            title: "皮肤科复诊一次（若用药），开具回荷兰一段时间的药",
+            note: "确认耐受良好，备齐合理自用量的处方药及病历/处方凭证。"
+          }
+        ]
       },
       {
-        id: "medical",
-        title: "皮肤科医学干预",
-        badge: "长线治本",
-        speed: "6～12 个月",
-        budget: "几十～200 元/月",
-        effort: "中（每日坚持用药）",
-        summary: "挂三甲医院皮肤科查毛囊状态，规范评估一线方案（如外用米诺地尔、口服非那雄胺，需遵医嘱），或后期结合植发。",
-        pros: [
-          "真正针对脱发根源，有机会保住现有毛囊并让细软发变粗",
-          "花销其实比长期换假发低得多，且与戴假发完全不冲突"
-        ],
-        cons: [
-          "见效慢，需要坚持至少半年才能看到明显改善",
-          "口服用药需医生评估适应症和可能的副作用"
-        ],
-        advice: "无论选不选假发，都强烈建议先去挂一次三甲皮肤科，做到心中有数。"
+        id: "p4",
+        tag: "第 8 周 · 出发前",
+        title: "行前囤货与飞荷兰打包清单",
+        window: "2 月 26 日前",
+        orange: true,
+        items: [
+          {
+            id: "t10",
+            title: "备齐 6–12 个月轻便耗材（胶片、梳子、支架、推子）",
+            note: "重点囤医用双面胶片（如 Walker Tape 蓝胶/白胶）、宽齿梳、折叠支架、修两侧用的电动推子。"
+          },
+          {
+            id: "t11",
+            title: "避开航空违禁品：大瓶解胶剂/定型喷雾留到荷兰再买",
+            note: "解胶剂（如 C-22）和气雾喷雾多属易燃品，别冒险塞托运行李；回荷兰直接在 Amazon.nl 购买即可。"
+          },
+          {
+            id: "t12",
+            title: "打包核对：备用假发用硬盒防压，处方药随身带单据",
+            note: "第 2 顶备用补发片放硬质收纳盒避免压塌发旋；处方药放随身包并附医院单据，安心登机。"
+          }
+        ]
       }
     ];
 
-    let activeOptionId = "topper";
+    const STORAGE_KEY = "hair_sz_nl_60days_v2";
 
-    function renderOptions() {
-      const grid = document.getElementById("optionsGrid");
-      grid.innerHTML = OPTIONS.map(opt => `
-        <div class="option-card ${opt.id === activeOptionId ? "active" : ""}" data-id="${opt.id}">
-          <div class="option-top">
-            <div class="option-title">${opt.title}</div>
-            <span class="pill">${opt.badge}</span>
-          </div>
-          <div class="option-meta">
-            <div>见效：<strong>${opt.speed}</strong></div>
-            <div>预算：<strong>${opt.budget}</strong></div>
-            <div>维护：<strong>${opt.effort}</strong></div>
-          </div>
-        </div>
-      `).join("");
-
-      grid.querySelectorAll(".option-card").forEach(card => {
-        card.addEventListener("click", () => {
-          activeOptionId = card.dataset.id;
-          renderOptions();
-        });
-      });
-
-      const current = OPTIONS.find(o => o.id === activeOptionId);
-      document.getElementById("detailPanel").innerHTML = `
-        <div>
-          <h3>${current.title} · 详细评估</h3>
-          <p class="detail-desc">${current.summary}</p>
-          <div class="tip-banner"><strong>实操建议：</strong>${current.advice}</div>
-        </div>
-        <div class="pros-cons">
-          <div class="pc-box">
-            <strong>✅ 优势</strong>
-            <ul>${current.pros.map(p => `<li>${p}</li>`).join("")}</ul>
-          </div>
-          <div class="pc-box">
-            <strong>⚠️ 注意点</strong>
-            <ul>${current.cons.map(c => `<li>${c}</li>`).join("")}</ul>
-          </div>
-        </div>
-      `;
+    function loadDoneMap() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
     }
 
-    // 2. Configurator Logic
+    function saveDoneMap(map) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    }
+
+    function renderPhases() {
+      const doneMap = loadDoneMap();
+      const container = document.getElementById("phasesContainer");
+
+      let total = 0;
+      let doneCount = 0;
+
+      container.innerHTML = PHASES.map(phase => {
+        const itemsHtml = phase.items.map(item => {
+          total++;
+          const checked = !!doneMap[item.id];
+          if (checked) doneCount++;
+          return `
+            <label class="check-item ${checked ? "done" : ""}">
+              <input type="checkbox" data-id="${item.id}" ${checked ? "checked" : ""} />
+              <div class="check-content">
+                <div class="check-title">${item.title}</div>
+                <div class="check-note">${item.note}</div>
+              </div>
+            </label>
+          `;
+        }).join("");
+
+        return `
+          <div class="phase-block">
+            <div class="phase-head">
+              <div class="phase-title-wrap">
+                <span class="phase-tag ${phase.orange ? "orange" : ""}">${phase.tag}</span>
+                <span class="phase-title">${phase.title}</span>
+              </div>
+              <span class="phase-window">${phase.window}</span>
+            </div>
+            <div class="check-list">${itemsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressText").textContent = `${doneCount} / ${total} 完成`;
+
+      container.querySelectorAll("input[type='checkbox']").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const map = loadDoneMap();
+          map[cb.dataset.id] = cb.checked;
+          saveDoneMap(map);
+          renderPhases();
+        });
+      });
+    }
+
+    document.getElementById("resetChecklist").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderPhases();
+    });
+
+    // 3. Configurator Logic
     const configState = {
+      qty: "2",
       size: "large",
       base: "pu",
       fix: "tape",
@@ -833,66 +973,72 @@
     };
 
     const CONFIG_LABELS = {
+      qty: {
+        "1": "1 顶（试水）",
+        "2": "2 顶轮换（强烈推荐海外党）"
+      },
       size: {
         standard: "常规顶部 (16×21cm)",
         large: "大面积顶部 (18×22cm)",
-        custom: "线下倒模/实测定制"
+        custom: "线下实测定制"
       },
       base: {
-        pu: "超薄生物头皮（逼真度高）",
-        lace: "前蕾丝 + 后递针（自然透气）",
-        mono: "瑞士网/全蕾丝（最透气）"
+        pu: "超薄生物头皮 / PU 边（最易清理）",
+        lace: "前蕾丝 + 周边 PU（自然 + 好贴胶）",
+        mono: "全蕾丝/瑞士网（透气但清胶费时）"
       },
       fix: {
-        tape: "医用双面胶片（最稳/不伤真发）",
-        hybrid: "前额胶片 + 两侧卡子（免剃顶）",
-        clip: "纯 BB 夹卡子（每日摘戴）"
+        tape: "医用双面胶片（抗荷兰大风）",
+        hybrid: "前额胶片 + 两侧卡子（免剃顶）"
       },
       channel: {
-        online: "网购正品 + 本地修剪",
-        studio: "线下男士补发工作室"
+        studio: "深圳补发工作室（买断+首剪）",
+        online: "网购正品 + 本地修剪"
       }
     };
 
     function updateConfigurator() {
-      let minP = 900;
-      let maxP = 1800;
+      let unitMin = configState.channel === "studio" ? 1500 : 900;
+      let unitMax = configState.channel === "studio" ? 3200 : 1800;
 
-      if (configState.channel === "studio") {
-        minP = 1500;
-        maxP = 3500;
-      }
       if (configState.size === "custom") {
-        minP += 400;
-        maxP += 800;
+        unitMin += 400;
+        unitMax += 700;
       }
       if (configState.base === "lace") {
-        minP += 100;
-        maxP += 300;
+        unitMin += 150;
+        unitMax += 300;
       }
 
-      document.getElementById("priceRange").textContent = `¥${minP.toLocaleString()} – ¥${maxP.toLocaleString()}`;
+      const mult = configState.qty === "2" ? 2 : 1;
+      // 2顶通常有一点打包议价空间
+      const totalMin = Math.round((unitMin * mult) / 100) * 100;
+      const totalMax = Math.round((unitMax * mult * (mult === 2 ? 0.95 : 1)) / 100) * 100;
+
+      document.getElementById("priceRange").textContent = `¥${totalMin.toLocaleString()} – ¥${totalMax.toLocaleString()}`;
+      document.getElementById("lifespanNote").textContent =
+        mult === 2
+          ? "2 顶轮换可用约 1～2 年，清洗晾干不中断佩戴，免去在荷兰高价买假发的烦恼"
+          : "单顶寿命约 6～12 个月，建议在深圳实戴满意后，回荷兰前补购第 2 顶备用";
 
       const listItems = [
+        ["配置数量", CONFIG_LABELS.qty[configState.qty]],
         ["覆盖范围", CONFIG_LABELS.size[configState.size]],
-        ["推荐发质", "100% 真人发（拒绝化纤）"],
         ["网底材质", CONFIG_LABELS.base[configState.base]],
         ["固定方式", CONFIG_LABELS.fix[configState.fix]],
-        ["推荐发型", "微碎刘海 / 蓬松短发（遮交界）"],
-        ["购买渠道", CONFIG_LABELS.channel[configState.channel]]
+        ["推荐发型", "微碎刘海 / 蓬松短发（遮发际线）"],
+        ["采购策略", CONFIG_LABELS.channel[configState.channel]]
       ];
 
       document.getElementById("summaryList").innerHTML = listItems
         .map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`)
         .join("");
 
-      let tip = "提示：前额发际线是最容易露馅的地方，修剪时留一点微碎刘海遮挡，基本零破绽。";
-      if (configState.fix === "clip") {
-        tip = "注意：因为头顶边缘头发也偏少，纯卡子容易拉扯真发或夹不稳，建议至少在前额搭配胶片。";
-      } else if (configState.fix === "tape") {
-        tip = "贴胶提示：胶片最牢固且不拽真发，但可能需要把顶部稀疏区稍微修短以保证服帖，记得备一瓶解胶剂。";
-      } else if (configState.channel === "online") {
-        tip = "网购提示：收到货千万别直接戴，一定要提前找本地擅长修剪男士补发的理发师把四周和真发打薄衔接。";
+      let tip = "海外党避坑：谈价格时明确只要“单顶买断价 + 首次修剪 + 教自理换胶”，坚决不买绑定深圳门店护理次数的天价套餐。";
+      if (configState.base === "mono") {
+        tip = "自理提醒：全蕾丝/瑞士网虽然夏天最透气，但自己清理网底残胶会比 PU 边费劲很多，新手海外自理更推荐 PU 边或前蕾丝+PU 边。";
+      } else if (configState.qty === "1") {
+        tip = "海外提醒：只带 1 顶回荷兰，每次清洗晾干时会有半天真空期，而且万一损坏在荷兰很难买到合适的亚洲黑发款，建议磨合满意后走前配第 2 顶。";
       }
       document.getElementById("configTip").textContent = tip;
     }
@@ -909,95 +1055,10 @@
       });
     });
 
-    // 3. Checklist with localStorage
-    const CHECKLIST_ITEMS = [
-      {
-        id: "step1",
-        title: "挂一次三甲医院皮肤科",
-        note: "几十块挂号费，确认毛囊现状，听医生评估要不要同步外用/口服药物保住原生发。"
-      },
-      {
-        id: "step2",
-        title: "搜本地 2～3 家口碑男士补发工作室",
-        note: "在大众点评或小红书看真实买家秀和差评，预约【免费试戴】。"
-      },
-      {
-        id: "step3",
-        title: "去线下免费试戴一次（只看不当场买单）",
-        note: "重点看镜子里的自然度、顶光下发旋真不真、戴着闷不闷；记下推荐尺寸和价格，冷静一天再决定。"
-      },
-      {
-        id: "step4",
-        title: "对比试水方案（可选）",
-        note: "如果对假发还在犹豫，花几十块买瓶密发纤维粉试试，或者理一次两侧渐变极短寸头看看效果。"
-      },
-      {
-        id: "step5",
-        title: "确定配置并完成首次修剪衔接",
-        note: "选真人发局部补发片，控制预算在合理区间，务必让懂补发的理发师做好边缘真假发衔接。"
-      },
-      {
-        id: "step6",
-        title: "备齐日常维护小配件",
-        note: "医用双面胶片、解胶剂（清理残胶）、宽齿梳、温和洗发水。"
-      }
-    ];
-
-    const STORAGE_KEY = "hair_guide_checklist_v1";
-
-    function loadDoneMap() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      } catch {
-        return {};
-      }
-    }
-
-    function saveDoneMap(map) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
-    }
-
-    function renderChecklist() {
-      const doneMap = loadDoneMap();
-      const container = document.getElementById("checkList");
-
-      container.innerHTML = CHECKLIST_ITEMS.map(item => {
-        const checked = !!doneMap[item.id];
-        return `
-          <label class="check-item ${checked ? "done" : ""}">
-            <input type="checkbox" data-id="${item.id}" ${checked ? "checked" : ""} />
-            <div class="check-content">
-              <div class="check-title">${item.title}</div>
-              <div class="check-note">${item.note}</div>
-            </div>
-          </label>
-        `;
-      }).join("");
-
-      const doneCount = CHECKLIST_ITEMS.filter(i => doneMap[i.id]).length;
-      const pct = Math.round((doneCount / CHECKLIST_ITEMS.length) * 100);
-      document.getElementById("progressFill").style.width = pct + "%";
-      document.getElementById("progressText").textContent = `${doneCount} / ${CHECKLIST_ITEMS.length} 完成`;
-
-      container.querySelectorAll("input[type='checkbox']").forEach(cb => {
-        cb.addEventListener("change", () => {
-          const map = loadDoneMap();
-          map[cb.dataset.id] = cb.checked;
-          saveDoneMap(map);
-          renderChecklist();
-        });
-      });
-    }
-
-    document.getElementById("resetChecklist").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      renderChecklist();
-    });
-
     // Init
-    renderOptions();
+    updateCountdown();
+    renderPhases();
     updateConfigurator();
-    renderChecklist();
   </script>
 </body>
 </html>
